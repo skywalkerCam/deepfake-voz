@@ -9,29 +9,29 @@ data:
   # Padrão: extraia o LA.zip em datasets/ (a pasta fica fora do git).
   # Se o seu dataset estiver em outro lugar, use config.local.yaml.
   root: datasets/LA
-  subset_dir: data/subset   # CSVs do subconjunto (versionar no git!)
-  cache_dir: data/cache     # features pré-computadas (.npy) — NÃO versionar
+  subset_dir: data/subset # CSVs do subconjunto (versionar no git!)
+  cache_dir: data/cache # features pré-computadas (.npy) — NÃO versionar
   # Tamanho do subconjunto aleatório por split e por classe.
   # O spoof é amostrado estratificado por sistema de ataque (A01..A19).
   # Totais do LA: train 2580 bona/22800 spoof | dev 2548/22296 | eval 7355/63882
   subset:
-    train: {bonafide: 2000, spoof: 2000}
-    dev:   {bonafide: 1000, spoof: 1000}
-    eval:  {bonafide: 2000, spoof: 2000}
+    train: { bonafide: 2000, spoof: 2000 }
+    dev: { bonafide: 1000, spoof: 1000 }
+    eval: { bonafide: 2000, spoof: 2000 }
 
 audio:
   sample_rate: 16000
-  max_seconds: 4.0          # corta/repete para duração fixa
+  max_seconds: 4.0 # corta/repete para duração fixa
 
 features:
-  type: lfcc                # lfcc | logmel
+  type: lfcc # lfcc | logmel
   n_fft: 512
-  hop_length: 160           # 10 ms
-  win_length: 400           # 25 ms
+  hop_length: 160 # 10 ms
+  win_length: 400 # 25 ms
   lfcc:
     n_filter: 70
     n_lfcc: 20
-    deltas: true            # 20 estáticos + Δ + ΔΔ = 60 coeficientes
+    deltas: true # 20 estáticos + Δ + ΔΔ = 60 coeficientes
   logmel:
     n_mels: 80
 
@@ -40,7 +40,7 @@ train:
   epochs: 30
   lr: 0.001
   weight_decay: 0.0001
-  patience: 5               # early stopping pelo EER do dev
+  patience: 5 # early stopping pelo EER do dev
   num_workers: 2
 
 output_dir: results
@@ -54,10 +54,10 @@ models:
     num_layers: 2
     bidirectional: true
     dropout: 0.3
-    cell: lstm              # lstm | gru
-    pooling: attention      # attention | mean | last
-    frame_stack: 1          # 1 = todos os 401 frames; k>1 junta k frames por passo
- 
+    cell: lstm # lstm | gru
+    pooling: attention # attention | mean | last
+    frame_stack: 1 # 1 = todos os 401 frames; k>1 junta k frames por passo
+
   transformer:
     # Sugestão inicial — ajuste à vontade
     d_model: 128
